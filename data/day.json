@@ -1,0 +1,167 @@
+{"schema":1,"date":"2026-12-07","weekday":"월","slot":"아침","note":"07:50~08:30 무렵 · 확인 못 함 8/20","headline":"법무장관 '엔비디아 범죄 증거 없다'(단일 C), IRGC '유조선 5척' 주장(확인 없음), 이스라엘 아이젠코트 정부 구성 통보 보도(단일). 오늘 판사회의·한국장",
+"stats":{"facts":120,"verify_items":20,"searches":24,"extra_searches":2,"redteam":10,"score":{"맞음":0,"부분":0,"틀림":0}},
+"editor":{"reads":["검증규칙","시나리오판","브리핑기록","운영기록","브리핑/2026-12-06_아침"],"picks":[{"rank":"①","title":"엔비디아: 법무장관 '범죄 증거 없다' vs 절차는 계속","desk":"ind"},{"rank":"②","title":"(후보·단일) 이스라엘 아이젠코트 정부 구성 통보","desk":"sec"},{"rank":"③","title":"호르무즈: IRGC '유조선 5척' 주장","desk":"ene"},{"rank":"④","title":"한국: 판사회의→의총→FOMC·철도","desk":"pol"}],"links":["엔비디아: 법무부(형사)·이사회/SEC(지배구조)·한국 반도체(시장) 세 데스크 조각을 하나로","호르무즈: 중동 기자·원유·광물해운 기자의 IRGC·UKMTO 조각 합침, 다른 달 기사 혼입 3건 제외"]},
+"desks":[
+{"id":"pol","name":"국내정치","reporters":[
+{"beat":"국회·정당","items":[
+{"fact":"조희대 탄핵안 12/7 아침까지 미발의. 민주당 12/9 의총에서 소추안(260쪽·6개 사유) 보고, 의총 하루 앞당김 가능성","src":"SBS","url":"https://news.sbs.co.kr/news/endPage.do?news_id=N1008879595","date":"12/6","grade":"단일 출처","sgrade":"C","used":true},
+{"fact":"민주당 12/10 임시국회 소집·매주 화요일(12/15·22·29) 본회의 검토, 이르면 12/15 처리 거론","src":"서울신문","url":"https://seoul.co.kr/news/politics/2026/12/07/20261207001005","date":"12/7","grade":"단일 출처","sgrade":"C","used":true},
+{"fact":"혁신당 신장식 대표 12/6 회견: 12/9 공동발의·12/10 의결 제안, 5당 공동발의 예상(민주 원내 관계자)","src":"이투데이","url":"https://etoday.co.kr/news/view/2657360","date":"12/6","grade":"확인 보류","sgrade":"C","used":false},
+{"fact":"민주당 박성준 수석대변인 12/6 법원장 집단 반대를 '명백한 정치 행위'로 비판","src":"서울신문","url":"https://seoul.co.kr/news/politics/2026/12/07/20261207001005","date":"12/6","grade":"보도","sgrade":"C","used":false},
+{"fact":"국민의힘 '사법부 독립 침해' 규탄, 한준호 행안부 장관 후보자 청문회 학력 누락 의혹 공방 예고","src":"디지털타임스","url":"https://www.dt.co.kr/article/12099173","date":"12/7","grade":"보도","sgrade":"C","used":false}]},
+{"beat":"사법·재판","items":[
+{"fact":"서울중앙지법 단독판사회의 12/7 13시·부장판사회의 16시(현원 부장 161·단독 98), 전체판사회의 가능성","src":"연합뉴스(서플 재게재)","url":"https://supple.kr/news/cmxcc4wl7ifkedgw06zxgo4vd","date":"12/7","grade":"보도","sgrade":"B","used":true},
+{"fact":"판사회의 일정: 부산고법 12/7, 청주지법 12/8, 부산지법 12/9, 대구 12/14 등 20여 곳(연합) / 법률신문은 서울회생 12/15 등","src":"연합뉴스(서플)·법률신문","url":"https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=230387","date":"12/7","grade":"보도","sgrade":"B","used":true},
+{"fact":"판사 공동입장 3건: 11/25 창원지법, 11/30 법관대표회의 91/110 '부당한 탄핵 반대', 12/4 법원장회의","src":"연합뉴스(서플)","url":"https://supple.kr/news/cmxcc4wl7ifkedgw06zxgo4vd","date":"12/7","grade":"보도","sgrade":"B","used":false},
+{"fact":"무인기 항소심 12/4 윤석열·김용현 각 23년, 윤석열 측 즉시 상고 의사","src":"뉴스핌","url":"https://newspim.com/news/view/20261204001103","date":"12/4","grade":"단일 출처","sgrade":"C","used":false},
+{"fact":"조작기소 특검 이임성: 준비 20일, 최장 200일, 특검보 8·파견검사 20명 계획, 파견 확보 난항","src":"M이코노미뉴스","url":"https://www.m-economynews.com/news/article.html?no=74052","date":"12/6","grade":"단일 출처","sgrade":"D","used":false}]},
+{"beat":"대통령실·행정","items":[
+{"fact":"철도노조 12/10 09시 무기한 총파업, 12/8 노사 본교섭, 요구는 안전인력 충원·승진제도","src":"아시아투데이","url":"https://www.asiatoday.co.kr/kn/view.php?key=20261206010002274","date":"12/6","grade":"단일 출처","sgrade":"C","used":true},
+{"fact":"국토부 파업 대비 기관사 약 80명 추가·군 인력 검토, 고속철 운행률 75% 이상(11월 발표)","src":"뉴스1","url":"https://www.news1.kr/realestate/general/6350416","date":"11/11","grade":"보도","sgrade":"C","used":false},
+{"fact":"청와대 12/4 내란 합동특수본 격려 방문 서면 브리핑, 12/5~7 브리핑 없음","src":"정책브리핑","url":"https://m.korea.kr/briefing/briefingHomeList.do","date":"12/4","grade":"확정","sgrade":"A","used":false},
+{"fact":"12/2 대통령 '자본시장 대전환위원회' 위원장 면담","src":"정책브리핑","url":"https://m.korea.kr/briefing/briefingHomeList.do","date":"12/2","grade":"확정","sgrade":"A","used":false},
+{"fact":"12/4 급락 뒤 증안펀드 추가 증액·긴급회의 발표 못 찾음(마지막 확인 12/1 납입 개시)","src":"서울신문","url":"https://www.seoul.co.kr/news/economy/securities/2026/12/01/20261201031001","date":"12/1","grade":"확인 보류","sgrade":"C","used":false}]}]},
+{"id":"sec","name":"국제·안보","reporters":[
+{"beat":"중동·걸프","items":[
+{"fact":"아이젠코트 12/6 밤 헤르초그에게 38대 정부 구성 통보, 47석 소수정부, 라암·공동명부 외부 지지, 의장 통보 뒤 7일 안 신임투표","src":"Times of Israel","url":"https://www.timesofisrael.com/liveblog_entry/eisenkot-tells-herzog-he-has-formed-a-government-paving-way-for-netanyahus-ouster/","date":"12/6","grade":"단일 출처","sgrade":"C","used":true},
+{"fact":"F-16 원인: CENTCOM 조사 중, ABC '초기 정황 아군 오인 사격' vs CBS '지대공 추정'","src":"ABC News","url":"https://abcnews.com/International/live-updates/iran-live-updates-centcom-claims-strike-iranian-minelaying/?id=138525913","date":"12/5","grade":"충돌","sgrade":"C","used":false},
+{"fact":"UAE 앞바다 이틀간 최소 4척 피격, 선원 3명 입원(ABC, UKMTO 인용) / IRGC '3척 기뢰' 주장 vs CENTCOM '항로에 기뢰 없음'","src":"ABC/Gulf News","url":"https://gulfnews.com/world/mena/middle-east-tensions-iran-reports-more-tanker-blasts-in-hormuz-saudi-arabia-intercepts-houthi-missile-1.500770828","date":"12/5","grade":"충돌","sgrade":"C","used":false},
+{"fact":"사우디 연합군 12/6 리야드 방면 후티 드론 요격, 사나·다마르 발사대 타격","src":"Gulf News","url":"https://gulfnews.com/uae/middle-east-war-houthis-target-riyadh-as-us-iran-talks-face-deadlock-1.500772797","date":"12/6","grade":"단일 출처","sgrade":"D","used":false},
+{"fact":"미·이란 협상 일정 없음, 중재국 '멈춰 있음' 인정","src":"Gulf News","url":"https://gulfnews.com/uae/middle-east-war-houthis-target-riyadh-as-us-iran-talks-face-deadlock-1.500772797","date":"12/6","grade":"보도","sgrade":"D","used":false}]},
+{"beat":"동아시아·북한","items":[
+{"fact":"노동신문 12/3 김정은 방중 1~4면 보도, 신화가 전한 '중국 경험 배우겠다' 발언은 빠짐","src":"코리아센터","url":"https://www.koreancenter.or.kr/news/articleView.html?idxno=1449118","date":"12/3","grade":"보도","sgrade":"C","used":false},
+{"fact":"최고인민회의 15기 2차 회의 12월 하순, 전원회의 날짜 미정","src":"Korea Times","url":"https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261130/n-korea-to-convene-parliamentary-session-in-late-december-to-discuss-budget-laws","date":"11/30","grade":"보도","sgrade":"C","used":false},
+{"fact":"윈린 재검표 12/7 시작 예정(표차 173표), 명부·용지 분실 소동","src":"PTS","url":"https://news.pts.org.tw/article/837931","date":"11/30","grade":"보도","sgrade":"C","used":false},
+{"fact":"화롄 재검표 12/4 시작, 약 17만 표 20일 안(제목만)","src":"PTS","url":"https://news.pts.org.tw/article/837931","date":"12/4","grade":"단일 출처","sgrade":"C","used":false},
+{"fact":"중국 동부전구 동중국해 '전투준비 순찰' 발표, 일본 '받아들일 수 없다'","src":"The Defense Post","url":"https://thedefensepost.com/2026/12/04/china-patrols-japanese-provocations/","date":"12/4","grade":"보도","sgrade":"D","used":false}]},
+{"beat":"유럽·러시아·우크라","items":[
+{"fact":"페스코프 12/5: 유럽이 입장 밝혀야, 다자 형식은 '완전히 무의미할 수 있다'","src":"The Moscow Times","url":"https://www.themoscowtimes.com/2026/12/05/kremlin-says-it-wants-europeans-to-clarify-position-on-ukraine-talks-a812460","date":"12/5","grade":"보도","sgrade":"C","used":false},
+{"fact":"12/4 화상회의 뒤 공동성명 주체 EU·E5·NATO·우크라(미국은 참석자) — Kyiv Post '미·E5' 표기와 충돌","src":"The Moscow Times","url":"https://www.themoscowtimes.com/2026/12/05/kremlin-says-it-wants-europeans-to-clarify-position-on-ukraine-talks-a812460","date":"12/4","grade":"충돌","sgrade":"C","used":false},
+{"fact":"영·불 정상 통화 '녹취록'은 조잡한 위조(영·불), 러 대사 초치","src":"The Moscow Times","url":"https://www.themoscowtimes.com/2026/12/05/kremlin-says-it-wants-europeans-to-clarify-position-on-ukraine-talks-a812460","date":"12/5","grade":"단일 출처","sgrade":"C","used":false},
+{"fact":"하루 러 공격 13명 사망·62명 부상, 자포리자 성탄 트리 드론 공격, 드론 127대 중 117대 격추","src":"Kyiv Independent","url":"https://kyivindependent.com/russian-attacks-kill-13-and-injure-62-over-past-day-as-drones-target-crowd-near-christmas-tree/","date":"12/6","grade":"보도","sgrade":"C","used":true},
+{"fact":"러 국방부 '우크라 드론 417대 격추'","src":"TASS","url":"https://tass.com/defense/2230255","date":"12/6","grade":"확인 보류","sgrade":"관영","used":false}]},
+{"beat":"미국 외교·국방","items":[
+{"fact":"12/11 예산 시한 합의 없음, 임시예산 단독 vs NDAA·농업법 묶음","src":"Political.org","url":"https://political.org/2026/12/06/congress-has-days-to-avert-shutdown-as-fight-grows-over-whether-to-add-defense-bill-to-stopgap/","date":"12/6","grade":"단일 출처","sgrade":"D","used":false},
+{"fact":"툰 12/3 셸 법안 절차 착수, 주말 문구 공개 필요","src":"The Hill(Yahoo)","url":"https://www.yahoo.com/news/politics/articles/thune-takes-step-senate-stopgap-161008615.html","date":"12/3","grade":"보도","sgrade":"C","used":false},
+{"fact":"존슨 '분리 처리 원해', 덕워스·케인·머클리 대이란 공격 예산 금지 수정안","src":"Political.org","url":"https://political.org/2026/12/06/congress-has-days-to-avert-shutdown-as-fight-grows-over-whether-to-add-defense-bill-to-stopgap/","date":"12/6","grade":"단일 출처","sgrade":"D","used":false},
+{"fact":"러트닉 12/17: KOMO '공개 선서 청문회'·본인 X 'See you on the 17th' vs TNW '비공개'","src":"KOMO/TheNextWeb","url":"https://komonews.com/news/nation-world/howard-lutnick-to-sit-for-closed-door-sworn-senate-banking-interview-on-nvidia-oversight-department-of-commerce-chairman-tim-scott-megaspeed-jensen-huang-congress-republicans-democrats-subpoena","date":"12/2","grade":"충돌","sgrade":"C","used":false}]}]},
+{"id":"eco","name":"경제·금융","reporters":[
+{"beat":"미국·연준","items":[
+{"fact":"FOMC 12/8~9, 결정 12/9 14:00 ET(한국 12/10 04시), 워시 의장 회견","src":"The Boston Report","url":"https://thebostonreport.com/2026/12/06/fed-rate-hike-expected-december-9-2026-warsh","date":"12/6","grade":"보도","sgrade":"D","used":false},
+{"fact":"FedWatch 12/4 장중 25bp 94.6%·50bp 5.4%, 다른 집계 92.6·87.5%","src":"Real Estate News","url":"https://www.realestatenews.com/2026/12/04/fed-rate-hike-still-in-play-despite-disappointing-jobs-data","date":"12/4","grade":"충돌","sgrade":"D","used":false},
+{"fact":"로이터 설문(11/30~12/2) 93명 전원 12/9 인상(4.00~4.25%) 예상, 52명 추가 인상","src":"Reuters(Kitco 재게재)","url":"https://www.kitco.com/news/off-the-wire/2026-12-02/fed-raise-interest-rates-month-and-again-early-next-year","date":"12/2","grade":"보도","sgrade":"B","used":true},
+{"fact":"미 11월 CPI 12/10 08:30 ET 발표","src":"Yahoo Finance/24/7 Wall St","url":"https://finance.yahoo.com/economy/policy/articles/u-just-lost-6-000-165542189.html","date":"12/4","grade":"보도","sgrade":"D","used":false},
+{"fact":"트럼프 블랙아웃 중 워시와 통화, 인상하면 'kill the economy' 주장","src":"서울경제 영문","url":"https://en.sedaily.com/society/2026/12/05/trump-warns-rate-hike-would-kill-the-economy-reveals-warsh","date":"12/5","grade":"부분 사실","sgrade":"C","used":false}]},
+{"beat":"한국 시장·환율","items":[
+{"fact":"12/4 코스피 외국인 순매도 충돌: 9,578억(세계일보)·9,264억(파이낸셜)·1조3,378억(MTN)","src":"세계일보 외","url":"https://www.segye.com/newsView/20261204511693","date":"12/4","grade":"충돌","sgrade":"C","used":true},
+{"fact":"12/4 코스피 5,241.55(-5.01%)·코스닥 711.39(-5.92%), 매도 사이드카","src":"세계일보·파이낸셜뉴스","url":"https://www.fnnews.com/news/202612050819053588","date":"12/4","grade":"보도","sgrade":"C","used":true},
+{"fact":"주간 밴드 5,000~5,900, FOMC 12/10 새벽, 동시만기 12/10, 정기변경 12/11","src":"글로벌이코노믹","url":"https://www.g-enews.com/article/Securities/2026/12/202612041530535827923c501012_1","date":"12/6","grade":"단일 출처","sgrade":"D","used":false},
+{"fact":"엔비디아 공시가 12/7 삼성·하이닉스에 부담 보도, 금융당국 새 발표 없음","src":"이슈밸리","url":"https://www.issuevalley.com/news/articleView.html?idxno=58560","date":"12/7","grade":"단일 출처","sgrade":"D","used":false}]},
+{"beat":"일본·유럽·신흥국 통화","items":[
+{"fact":"블룸버그 계열: 일본은행 12/17~18 1.25→1.5% 인상 유력(교도 '정부 전달'은 확인 못 함)","src":"Business Today(블룸버그 재게재)","url":"https://www.businesstoday.com.my/2026/12/01/boj-likely-to-increase-rates-later-this-month/","date":"12/1","grade":"보도","sgrade":"D","used":false},
+{"fact":"노무라 엔/달러 단기 160~162엔","src":"FX Broker Trust","url":"https://www.fxbrokertrust.com/insights/yen-nears-161-as-japans-finance-minister-calls-bessent","date":"12/6","grade":"단일 출처","sgrade":"E","used":false},
+{"fact":"우에다 11/30 '적절히 판단', OIS 12월 인상 확률 86.4% → 약 75%","src":"Yahoo Finance(IntelliNews)","url":"https://finance.yahoo.com/economy/policy/articles/yen-brink-japan-weighs-december-142225007.html","date":"12/1","grade":"보도","sgrade":"D","used":false},
+{"fact":"이번 주 캐나다·뉴질랜드 인상 예상, 스위스·호주 동결 예상","src":"Trading Economics","url":"https://tradingeconomics.com/articles/12042026175734.htm","date":"12/4","grade":"단일 출처","sgrade":"E","used":false}]},
+{"beat":"섹터·자금 흐름","items":[
+{"fact":"미 12/4 업종 종가: 기술 -3.84%, 커뮤니케이션 -1.32%, 헬스케어 +1.57%, 부동산 +0.97%","src":"신화(The Star)","url":"https://www.thestar.com.my/news/world/2026/12/05/us-stocks-close-lower","date":"12/4","grade":"확인 보류","sgrade":"관영","used":true},
+{"fact":"S&P 안에서 오른 종목이 더 많음, 낙폭 최대 기여 엔비디아","src":"LA NACION","url":"https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-1242026-nid04122026/","date":"12/4","grade":"보도","sgrade":"C","used":false},
+{"fact":"엔비디아 -7.8%, 오라클 -9.4%, AI 회사채 약세","src":"Bloomberg(swissinfo)","url":"https://www.swissinfo.ch/eng/stocks-fall,-bonds-climb-on-weak-jobs-data:-markets-wrap/92485213","date":"12/4","grade":"보도","sgrade":"B","used":true},
+{"fact":"10년물 약 5.00%(-7bp, 15:38 ET), 금 현물 +1.4% 3,785.94, WTI 83.17","src":"Bloomberg(swissinfo)","url":"https://www.swissinfo.ch/eng/stocks-fall,-bonds-climb-on-weak-jobs-data:-markets-wrap/92485213","date":"12/4","grade":"보도","sgrade":"B","used":true},
+{"fact":"장중 코어위브 -12.2%, AMD -9.1%, 브로드컴 -8.2%","src":"ADN(AP)","url":"https://www.adn.com/business-economy/2026/12/04/nvidia-other-ai-stocks-drag-down-wall-street-even-as-most-stocks-rise/","date":"12/4","grade":"부분 사실","sgrade":"C","used":false},
+{"fact":"코스피 수급 외국인 -9,578억·기관 +4,586억·기타법인 +9,387억(거래소 인용)","src":"세계일보","url":"https://www.segye.com/newsView/20261204511693","date":"12/4","grade":"충돌","sgrade":"C","used":true},
+{"fact":"KB증권: 외국인 -13,378억(15:30 잠정), 반도체·기계장비 약 -7%","src":"KB증권","url":"https://kbthink.com/investment/today-pick/2612/261204-2.html","date":"12/4","grade":"충돌","sgrade":"D","used":true},
+{"fact":"주간 펀드(11/25까지): 글로벌 주식형 -227.3억 달러, 미국 -305.7억, 기술 -75.7억, 국채 +71.4억","src":"Reuters(LSEG Lipper, Euronext)","url":"https://live.euronext.com/en/financial-news/global-equity-funds-log-biggest-weekly-outflow-14-months","date":"11/27","grade":"보도","sgrade":"B","used":true}]}]},
+{"id":"ind","name":"산업·기업","reporters":[
+{"beat":"빅테크·반도체","items":[
+{"fact":"엔비디아 10-Q 아직 제출 보도 없음, '연장 기간 안 제출 예정'","src":"Reuters(Investing.com)","url":"https://www.investing.com/news/stock-market-news/nvidia-likely-to-delay-its-quarterly-financial-report-semafor-reports-5067539","date":"12/4","grade":"보도","sgrade":"B","used":true},
+{"fact":"블랜치 법무장관 12/6 ABC: 황·엔비디아 범죄 증거 '전혀 없다', 여러 회사 수사 계속","src":"ABC News","url":"https://abcnews.com/Politics/blanche-justice-department-absolutely-evidence-huang-nvidia-committed/story?id=138701442","date":"12/6","grade":"단일 출처","sgrade":"C","used":true},
+{"fact":"NT 10-Q 내용: 중대한 약점, PwC 1/25 기준 보고서 신뢰 불가, 조사 범위(앨리스 황·아제이 푸리·수출통제)","src":"Motley Fool","url":"https://www.fool.com/investing/2026/12/06/nvidia-s-q-10-report-is-late-here-s-what-you-need-to-know/","date":"12/6","grade":"보도","sgrade":"C","used":false},
+{"fact":"엔비디아 12/4 종가 138.81달러(-7.81%), 12/10 하원 정보위 비공개 청문회 예정","src":"Motley Fool/Reuters","url":"https://www.investing.com/news/stock-market-news/nvidia-likely-to-delay-its-quarterly-financial-report-semafor-reports-5067539","date":"12/4","grade":"확인 보류","sgrade":"C","used":false},
+{"fact":"오라클 12/4 97.52달러(-9.44%) vs -8.6%·-9.57% 충돌, 실적 12/14 예상","src":"24/7 Wall St","url":"https://247wallst.com/investing/2026/12/05/one-of-the-worst-decisions-in-business-history-says-big-short-investor-steve-eisman-of-what-oracles-bet-on-openai-could-prove-to-be-the-stock-just-closed-below-100-for-the-first-time-sinc/","date":"12/5","grade":"충돌","sgrade":"D","used":false}]},
+{"beat":"한국 대기업·공급망","items":[
+{"fact":"12/4 삼성전자 188,800원(-6.07%), SK하이닉스 1,253,000원(-6.28%)","src":"파이낸셜뉴스(뉴시스)","url":"https://www.fnnews.com/news/202612041549154596","date":"12/4","grade":"충돌","sgrade":"B","used":true},
+{"fact":"세계일보 12/7: 엔비디아 이사회 9일까지 보고서 예정 보도","src":"세계일보","url":"https://www.segye.com/newsView/20261207500858","date":"12/7","grade":"단일 출처","sgrade":"C","used":false},
+{"fact":"삼성 HBM 내년 협상 완료·완판, 하이닉스 4분기 HBM4가 HBM3E 넘을 전망","src":"머니투데이","url":"https://www.mt.co.kr/en/industry/2026/12/03/2026120310373928080","date":"12/3","grade":"단일 출처","sgrade":"C","used":false},
+{"fact":"SK그룹 2027 임원 인사 신규 112명","src":"CEO스코어데일리","url":"https://ceoscoredaily.com/page/view/2026120314105289353","date":"12/3","grade":"단일 출처","sgrade":"C","used":false}]},
+{"beat":"정부·기업 관계","items":[
+{"fact":"BIS 엔티티 리스트에 Megaspeed 3곳 등 7곳 등재(FR 2026-23999)","src":"연방관보","url":"https://public-inspection.federalregister.gov/2026-23999.pdf","date":"11/23","grade":"확정","sgrade":"A","used":false},
+{"fact":"Apex Enterprise Solutions는 알리바바 싱가포르 자회사","src":"Bloomberg Government","url":"https://news.bgov.com/artificial-intelligence/us-blacklists-alibaba-owned-company-in-setback-to-ai-ambitions","date":"11/24","grade":"보도","sgrade":"C","used":false},
+{"fact":"USTR 301조 대응 관세 제안(한국 15%), 업계 지지 보도자료","src":"USTR","url":"https://ustr.gov/about/policy-offices/press-office/press-releases/2026/december/american-farmers-manufacturers-and-producers-praise-trump-administrations-proposed-tariff-action","date":"12/2","grade":"보도","sgrade":"A","used":false},
+{"fact":"국가별 세율 한국·일본·EU 15%, 중국 최대 20%","src":"Yahoo Finance","url":"https://finance.yahoo.com/markets/article/us-announces-new-tariffs-of-up-to-20-on-china-the-eu-and-12-other-nations-131802359.html","date":"11/25","grade":"단일 출처","sgrade":"C","used":false},
+{"fact":"중국 보행 로봇 이중용도 수출통제 12/29 시행","src":"인민망","url":"https://en.people.cn/n3/2026/1201/c90000-20524730.html","date":"11/30","grade":"확정","sgrade":"관영","used":false}]}]},
+{"id":"it","name":"IT·과학","reporters":[
+{"beat":"AI","items":[
+{"fact":"WSJ: 오픈AI 연환산 매출 약 500억 달러, 4분기 목표 약 20% 하회, 투자 유치 축소","src":"The Next Web","url":"https://thenextweb.com/news/openai-revenue-target-wsj-ai-stocks-fall","date":"12/4","grade":"보도","sgrade":"C","used":false},
+{"fact":"앤트로픽 12/21 나스닥100 편입","src":"Business Today(로이터 재인용)","url":"https://www.businesstoday.com.my/2026/12/04/anthropic-to-join-nasdaq-100-on-dec-21-after-volatile-ipo-debut/","date":"12/4","grade":"보도","sgrade":"D","used":false},
+{"fact":"앤트로픽 보호예수 12/15 최대 3.03억 주","src":"Crypto Briefing","url":"https://cryptobriefing.com/anthropic-303m-share-unlock-december-15/","date":"11/27","grade":"단일 출처","sgrade":"D","used":false},
+{"fact":"'모두의 AI' 12/15 출범, 대통령 '데이터 배당' 제안","src":"더나은미래","url":"https://futurechosun.com/?p=168299","date":"12/1","grade":"보도","sgrade":"C","used":false}]},
+{"beat":"보안·사이버","items":[
+{"fact":"(정정) '해커 판매 vs 우본 부인'은 2024-01 보안뉴스 기사, 2026년 건과 별개","src":"보안뉴스","url":"https://www.boannews.com/news/articleView.html?idxno=126005","date":"1/23(2024)","grade":"확정","sgrade":"C","used":false},
+{"fact":"인터넷우체국 약 73만 명 유출(11/17~24), 과기정통부 재구축 방침","src":"한국센터뉴스(연합)","url":"https://www.koreancenter.or.kr/news/articleView.html?idxno=1447795","date":"12/1","grade":"보도","sgrade":"D","used":false},
+{"fact":"거래소 상장공시시스템 악성코드·138명 정보 노출","src":"파이낸셜뉴스(뉴시스)","url":"https://www.fnnews.com/news/202612020601544817","date":"12/2","grade":"보도","sgrade":"D","used":false},
+{"fact":"CISA KEV 3건 추가(GeoServer 2·Drupal 1)","src":"CISA","url":"https://content.govdelivery.com/accounts/USDHSCISA/bulletins/43452df","date":"11/27","grade":"확정","sgrade":"A","used":false},
+{"fact":"개인정보위 유출 긴급대응 체계 가동","src":"바이라인네트워크","url":"https://byline.network/2026/11/27-710/","date":"11/27","grade":"단일 출처","sgrade":"C","used":false}]},
+{"beat":"우주·과학·바이오","items":[
+{"fact":"NROL-132 12/5 21:00 UTC 발사, 1단 B1088 착륙","src":"Space.com","url":"https://www.space.com/space-exploration/launches-spacecraft/spacex-launches-classified-spy-satellites-from-california-for-us-national-reconnaissance-office-photos","date":"12/5","grade":"단일 출처","sgrade":"C","used":false},
+{"fact":"에볼라 콩고 확진 12,484·사망 6,162(12/2 발표)","src":"ECDC","url":"https://www.ecdc.europa.eu/en/public-health-events/2026-eip-00026","date":"12/3","grade":"보도","sgrade":"A","used":false},
+{"fact":"알자지라: 사례 1만2,200 이상·사망 6,000 이상","src":"Al Jazeera","url":"https://www.aljazeera.com/news/2026/12/3/new-ebola-vaccine-now-being-tested-in-drc-is-it-a-silver-bullet","date":"12/3","grade":"보도","sgrade":"C","used":false},
+{"fact":"ChAdOx1 BDBV 효능 시험 11/30 부니아 시작","src":"Al Jazeera","url":"https://www.aljazeera.com/news/2026/12/3/new-ebola-vaccine-now-being-tested-in-drc-is-it-a-silver-bullet","date":"11/30","grade":"보도","sgrade":"C","used":false},
+{"fact":"FDA 국장 대행 교체(브레너 복귀)","src":"RAPS","url":"https://www.raps.org/resource/recon-sara-brenner-to-take-over-as-acting-fda-commissioner-shionogi-to-buy-out-antifungal-partner-f2g-for-up-to-1-55b.html","date":"12/1","grade":"단일 출처","sgrade":"C","used":false}]}]},
+{"id":"ene","name":"에너지·자원","reporters":[
+{"beat":"원유","items":[
+{"fact":"12/4 정산 브렌트 91.63·WTI 83.15","src":"Morgan Downey(로이터·WSJ 인용)","url":"https://commoditynews.morgandowney.com/news/2026-12-05","date":"12/4","grade":"보도","sgrade":"E","used":false},
+{"fact":"IRGC 3척 기뢰·이란군 12/6 오만해 1척 주장, UKMTO 일요일 코르파칸 13해리 피격 요약 — 검증부: 3월 기사 혼동 가능성","src":"Newsquawk(stocknow)","url":"https://stocknow.ai/en/breaking-news/jw0pqyusdvp28ogybxlq3twa/newsquawk-daily-asia-pac-opening-news-7th-december-2026","date":"12/6","grade":"확인 보류","sgrade":"D","used":false},
+{"fact":"리야드 사무용 건물 발사체 피격 무부상(연합군)","src":"Al Jazeera","url":"https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut","date":"12/6","grade":"단일 출처","sgrade":"C","used":true},
+{"fact":"걸프 원유 흐름 전쟁 전의 약 80%, 맥쿼리 2027년 하루 300만 배럴 과잉 전망, 브렌트 투기 순매수 급증","src":"Morgan Downey 집계","url":"https://commoditynews.morgandowney.com/news/2026-12-05","date":"12/4","grade":"보도","sgrade":"E","used":false}]},
+{"beat":"가스·전력","items":[
+{"fact":"TTF 12/4 78.85유로(8주 최저) vs 78.52 충돌","src":"Trading Economics","url":"https://tradingeconomics.com/commodity/eu-natural-gas/news/510741","date":"12/4","grade":"충돌","sgrade":"E","used":false},
+{"fact":"EU 저장률 63%(12/3), 1년 전 74%, 10년 만에 가장 빠른 감소","src":"OilPrice.com","url":"https://oilprice.com/Latest-Energy-News/World-News/Europe-Is-Burning-Through-Its-Gas-Reserves-at-the-Fastest-Pace-in-a-Decade.html","date":"12/4","grade":"부분 사실","sgrade":"D","used":false},
+{"fact":"헨리허브 1월물 3.49(11/27), 저장 3,834Bcf, NOAA 12/10~16 평년보다 따뜻","src":"AGA","url":"https://www.aga.org/research-policy/resource-library/natural-gas-market-indicators-december-3-2026/","date":"12/3","grade":"보도","sgrade":"C","used":false},
+{"fact":"카타르 LNG 불가항력 12월 말까지 연장","src":"OilPrice.com","url":"https://oilprice.com/Latest-Energy-News/World-News/European-Gas-Slumps-on-Milder-Weather-and-Record-US-LNG-Flows.html","date":"11/16","grade":"단일 출처","sgrade":"D","used":false}]},
+{"beat":"광물·해운","items":[
+{"fact":"IRGC 12/5 저녁 '호르무즈 동쪽 유조선 5척 폭발·화재' 주장, 독립 확인 없음","src":"Reuters(Geo.tv 재게재)","url":"https://www.geo.tv/latest/694021-irans-guards-say-five-oil-tankers-explode-catch-fire-near-strait-of-hormuz","date":"12/6","grade":"보도","sgrade":"B","used":true},
+{"fact":"알자지라 요약 '6척' — 척수 충돌","src":"Al Jazeera","url":"https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut","date":"12/6","grade":"충돌","sgrade":"C","used":true},
+{"fact":"UKMTO 12/4 9해리(발사체로 정정)·12/5 18해리 피격","src":"Reuters(Geo.tv)","url":"https://www.geo.tv/latest/694021-irans-guards-say-five-oil-tankers-explode-catch-fire-near-strait-of-hormuz","date":"12/6","grade":"보도","sgrade":"B","used":true},
+{"fact":"래트클리프 '봉쇄 밖 이란 원유 재고 12월 말 바닥', 블룸버그 '동남아 해상 이란 원유 거의 0'","src":"이란인터내셔널","url":"https://www.iranintl.com/en/liveblog/202612052272","date":"12/6","grade":"단일 출처","sgrade":"C","used":false},
+{"fact":"11월 바브엘만데브 통항 1,380척, 2023년 12월 이후 최다","src":"Al Jazeera(로이즈리스트)","url":"https://www.aljazeera.com/news/2026/12/5/how-are-ships-getting-through-bab-al-mandeb-despite-houthi-threat","date":"12/5","grade":"보도","sgrade":"C","used":false}]}]},
+{"id":"soc","name":"사회","reporters":[
+{"beat":"노동·인구","items":[
+{"fact":"철도노조 12/10 09시 무기한 총파업 예고","src":"허프포스트코리아","url":"https://www.huffingtonpost.kr/article/261995","date":"11/11","grade":"보도","sgrade":"C","used":true},
+{"fact":"쟁의 찬성률 77.6%","src":"국민일보(제목)","url":"","date":"11/5","grade":"단일 출처","sgrade":"C","used":false},
+{"fact":"12/6까지 철회·잠정합의 보도 없음","src":"네이트(재게재) 제목","url":"","date":"12/6","grade":"정황","sgrade":"D","used":false}]},
+{"beat":"생활·안전·교육","items":[
+{"fact":"12/8~10 전국 비, 강원 12/9·수도권 12/10 비 또는 눈(제목만)","src":"세계일보","url":"","date":"12/4","grade":"단일 출처","sgrade":"C","used":false},
+{"fact":"수능 성적 통지 12/11","src":"뉴시스(제목)","url":"","date":"3/31","grade":"보도","sgrade":"C","used":false},
+{"fact":"주말 큰 사건·사고 검색 안 잡힘(미확인)","src":"—","url":"","date":"12/7","grade":"증거 없음","sgrade":"E","used":false}]},
+{"beat":"여론조사","items":[
+{"fact":"갤럽 12/1~3: 긍정 40%·부정 50%, 민주 37·국힘 28, 주간 조사","src":"연합뉴스(서플)","url":"https://supple.kr/news/cmx8btn3v9a68qv7isp8tcxj7","date":"12/4","grade":"보도","sgrade":"B","used":true},
+{"fact":"리얼미터 직전(11/23~27) 긍정 36.3%·부정 60.6%, 12월 1주는 08시 기준 못 찾음","src":"연합뉴스(한민족센터)","url":"https://www.koreancenter.or.kr/news/articleView.html?idxno=1446765","date":"11/30","grade":"확인 보류","sgrade":"B","used":false},
+{"fact":"조희대 탄핵 반대 49.9%·찬성 42.0%(뉴스토마토 11/30~12/1)","src":"위키트리","url":"https://www.wikitree.co.kr/articles/1179950","date":"12/3","grade":"단일 출처","sgrade":"D","used":false}]}]},
+{"id":"nar","name":"서사·미디어","reporters":[
+{"beat":"미국·서방 언론 프레임","items":[
+{"fact":"로이터 주간 전망 'Fed ... test US stocks' fragile rebound'(제목만)","src":"Reuters 재게재","url":"","date":"12/6","grade":"보도","sgrade":"B","used":false},
+{"fact":"같은 칼럼이 재게재처마다 fragile/shaky/수식어 없음으로 제목 달라짐","src":"BusinessDay·Devdiscourse","url":"","date":"12/6","grade":"보도","sgrade":"D","used":false},
+{"fact":"블룸버그 엔비디아 '위기'·'밀반출 시인'·투자자 소송 제목 연속(본문 못 엶)","src":"Bloomberg","url":"","date":"12/5","grade":"보도","sgrade":"C","used":false},
+{"fact":"포브스 기고 '이사회의 황 복귀 결정 검증대' 지배구조 프레임(제목만)","src":"Forbes","url":"","date":"12/5","grade":"단일 출처","sgrade":"D","used":false}]},
+{"beat":"중·러·이란 관영매체","items":[
+{"fact":"중국 외교부 마오닝: 엔비디아 칩 유입 '알지 못한다', 일본에 도발 중단 요구","src":"중국 외교부","url":"https://www.mfa.gov.cn/eng/xw/fyrbt/lxjzh/202612/t20261203_12072713.html","date":"12/3","grade":"확정","sgrade":"A","used":false},
+{"fact":"IRGC '미군 보호 유조선 기뢰 피격' 주장, 레자이 '7개 조건 충족 전 해협 닫힘'","src":"Al Jazeera","url":"https://www.aljazeera.com/news/2026/12/4/why-are-attacks-intensifying-in-the-strait-of-hormuz-and-whats-next","date":"12/4","grade":"보도","sgrade":"C","used":false},
+{"fact":"이란 대내용: 중앙은행 총재 '제재 의미 없다' vs 국영TV 경제학자 '최대 경제 충격'","src":"Iran International(타스님·국영TV)","url":"https://iranintl.com/en/202611261427","date":"11/26","grade":"단일 출처","sgrade":"관영","used":false},
+{"fact":"대만 친중 신문 1면 '젠슨 황 칩 우회 인정'","src":"Focus Taiwan(CNA)","url":"https://focustaiwan.tw/society/202612030002","date":"12/3","grade":"보도","sgrade":"B","used":false}]},
+{"beat":"소셜·가짜뉴스 팩트체크","items":[
+{"fact":"'버넘–마크롱 통화록'은 가짜(영·프 정부, The Quint 판정)","src":"The Quint","url":"https://www.thequint.com/news/webqoof/viral-transcript-of-conversation-between-macron-and-burnham-is-fake-fact-check","date":"12/4","grade":"보도","sgrade":"C","used":false},
+{"fact":"'이재명 탄핵 집회 15만 명·언론 침묵' 주장 거짓, 사진은 AI 생성","src":"주간경향","url":"https://weekly.khan.co.kr/article/202611302033001","date":"11/30","grade":"보도","sgrade":"C","used":false},
+{"fact":"트럼프 'GDP 3.4% 조작' 주장 거짓(FactCheck.org, 집계 재인용)","src":"MBFC","url":"https://mediabiasfactcheck.com/2026/12/04/mbfcs-daily-vetted-fact-checks-for-12-04-2026/","date":"12/4","grade":"단일 출처","sgrade":"E","used":false},
+{"fact":"'모더나 mRNA 독감 백신 사망 위험' 주장 거짓(Canadian Press, 집계 재인용)","src":"MBFC","url":"https://mediabiasfactcheck.com/2026/12/04/mbfcs-daily-vetted-fact-checks-for-12-04-2026/","date":"12/4","grade":"단일 출처","sgrade":"E","used":false}]}]},
+{"id":"his","name":"역사·문화","reporters":[
+{"beat":"과거 사례","items":[
+{"fact":"2024-08 슈퍼마이크로 10-K 지연, 10/30 감사인 EY 사임","src":"AOL(재게재)","url":"https://www.aol.com/super-micro-computer-stock-tanks-135641410.html","date":"2024","grade":"보도","sgrade":"D","used":false},
+{"fact":"2021-06-13 크네세트 베네트–라피드 연정 60:59 승인, 라암 첫 아랍계 연정 참여","src":"Axios","url":"https://www.axios.com/2021/06/13/netanyahu-out-israel-government-vote-bennett","date":"2021","grade":"확정","sgrade":"C","used":true},
+{"fact":"2017-06-19 첫 전국법관대표회의(사법행정권 남용 의혹) — 이번과 방향 반대","src":"뉴시스","url":"https://www.newsis.com/view/NISX20170619_0000016194","date":"2017","grade":"보도","sgrade":"B","used":false}]}]}],
+"verify":[{"claim":"UKMTO 12/6 코르파칸 13해리","verdict":"보류","note":"3월 기사 혼동 가능성"},{"claim":"CENTCOM 앙골라 국적 유조선","verdict":"보류","note":"원문 없음"},{"claim":"파키스탄 이슬라마바드 초청","verdict":"보류","note":"8월 기사 혼동 가능성"},{"claim":"교도: 일본은행 정부 전달","verdict":"수정","note":"블룸버그 계열 '12월 1.5% 유력'(D)으로"},{"claim":"헤그세스 12/5 1.5조 최소한","verdict":"보류","note":"원문 없음"},{"claim":"코스피 외국인 순매도","verdict":"충돌","note":"9,264억~1조3,378억"},{"claim":"삼성·하이닉스 12/4 종가","verdict":"충돌","note":"서울신문 vs 한국투자증권"},{"claim":"블랜치 발언","verdict":"확인","note":"ABC 12/6 원문 본체 확인"},{"claim":"아이젠코트 통보","verdict":"확인","note":"ToI 원문 본체 확인, 단일"},{"claim":"비트코인 48,900·NDF·미 업종·VIX","verdict":"보류","note":"확인 못 함"}],
+"redteam":["블랜치 '독립 출처 둘' 철회","이스라엘 1면 후보·단일 표기","호르무즈 제목·등급어","판사회의 '반대' 단정 수정","섹터 표 시간 순서 인과 수정","렌즈 전제 수정","7번 양방향·8번 판정 문장 보강","정부 대응 추적 중단","표기 정리"],
+"record":["브리핑 전문·목록·시나리오판 v1.3·브리핑기록·운영기록 저장","사이트 갱신"],
+"situation":[{"event":"연준","state":"설문 93/93 인상","next":"12/9 FOMC","dday":"D-2"},{"event":"엔비디아 10-Q","state":"미제출 보도","next":"12/9 마감(계산)","dday":"D-2"},{"event":"조희대 탄핵","state":"미발의, 판사회의 오늘","next":"12/9 의총","dday":"D-2"},{"event":"철도","state":"12/8 교섭","next":"12/10 파업","dday":"D-3"},{"event":"푸틴 회견","state":"회담 날짜 없음","next":"12/10","dday":"D-3"},{"event":"미 예산","state":"합의 못 찾음","next":"12/11","dday":"D-4"},{"event":"걸프","state":"교착+해상 사건","next":"12/13","dday":"D-6"}],
+"scenarios":[{"group":"살아 있는 시나리오(12)","items":[{"name":"걸프 교착(기본값)","p":"높음"},{"name":"걸프 직접 충돌","p":"낮음~중간"},{"name":"연준 12월 인상","p":"높음"},{"name":"엔 실개입","p":"낮음~중간"},{"name":"러트닉 자진 출석","p":"중간~높음"},{"name":"유가 급반등","p":"낮음~중간"},{"name":"탄핵안 정기국회 안 발의(기본값)","p":"중간~높음"},{"name":"엔비디아 보고서 또 지연","p":"중간"},{"name":"우크라 회담 날짜","p":"낮음~중간"},{"name":"증안펀드 증액 금액 발표","p":"중간"},{"name":"급락 이어짐(섹터)","p":"중간"},{"name":"급락 뒤 되돌림(섹터)","p":"중간"}],"signal":"12/7 장 외국인 반도체 수급, 12/9 EDGAR, 12/9 의총"}],
+"flows":{"mood":"위험 회피","mood_basis":["S&P -1.47%·나스닥 -2.37%(12/4)","10년물 약 5.00% -7bp(장중)","금 +1.4%"],"sectors_up":["헬스케어 +1.57% (미국, 12/4, 관영 단일)","부동산 +0.97% (미국, 12/4, 관영 단일)"],"sectors_down":["기술 -3.84% (미국, 12/4, 관영 단일)","반도체·기계장비 약 -7% (한국, 12/4, D)"],"capital":["외국인 코스피 9,264억~1조3,378억 순매도(충돌)","기관 +4,586억~+4,633억","글로벌 주식형 펀드 -227억 달러(11/25까지 주간)"],"reactions":[{"issue":"엔비디아 지연·WSJ 오픈AI","reaction":"엔비디아·오라클","size":"-7.81%·약 -9%"},{"issue":"미 고용 -6천","reaction":"10년물·금","size":"-7bp·+1.4%(같은 날)"}],"next":["11 급락 이어짐: 12/11 ≤5,103.19","12 급락 뒤 되돌림: 12/11 ≥5,379.91"]},
+"afternoon":null}

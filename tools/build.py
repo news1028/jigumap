@@ -40,6 +40,14 @@ for k in ('date','label','am'):
 tag='<script type="application/json" id="runData">'
 a=s.index(tag)+len(tag);b=s.index('</script>',a)
 s=s[:a]+json.dumps(RD,ensure_ascii=False).replace('</','<\\/')+s[b:]
+# 3-1) 데일리 상세(기자 사실 전체·섹터·통합): data/day.json, run 날짜와 같을 때만
+DY=None;dp=os.path.join(R,'data','day.json')
+if os.path.exists(dp):
+    DY=json.load(open(dp,encoding='utf-8'))
+    if DY.get('date')!=RD['date']: print('주의: data/day.json 날짜',DY.get('date'),'≠ 오늘',RD['date'],'→ 상세 칸 숨김');DY=None
+tag='<script type="application/json" id="dayData">'
+a=s.index(tag)+len(tag);b=s.index('</script>',a)
+s=s[:a]+json.dumps(DY,ensure_ascii=False).replace('</','<\\/')+s[b:]
 # 4) 공개용: 대표실 이름표에서 개인 호칭 빼기
 s=s.replace("plate('대표실 · 마스터'","plate('대표실'")
 open(P,'w',encoding='utf-8').write(s)
