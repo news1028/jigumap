@@ -20,6 +20,7 @@ button{font:inherit}.num{font-family:'Space Grotesk',sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* 데일리 상세 칸(dayData) */
+html body #vNews .nwrap[hidden],html body #vNews #pmV[hidden]{display:none!important}
 html body #vNews .dx{margin-top:10px}
 html body #vNews .dx h2{border-bottom:4px double #1b1410;padding-bottom:6px;color:#1b1410;font-size:15px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 html body #vNews .dx .ex{font-size:13px;color:#6b4a2a;margin:4px 0 10px}
@@ -2212,13 +2213,13 @@ requestAnimationFrame(loop);
  const hasPM=!!RD.pm;const LIVE=RD.date!==(RD.newsBase||RD.date);window.NEWS_LIVE=LIVE;
  /* --- 뉴스 --- */
  const bar=$('edBar'),pmV=$('pmV'),nw=document.querySelector('#vNews .nwrap');let pmBuilt=false;
- const OPT=[['am','아침판',RD.am.time.split('~')[1]+' 발행'],['pm','오후판',hasPM?RD.pm.time.split('~')[1]+' 발행':'이 날은 없음'],['all','하루 합본','아침 + 오후']];
+ const OPT=[['am','아침판',RD.am.time.split('~')[1]+' 발행'],['pm','오후판',hasPM?RD.pm.time.split('~')[1]+' 발행':(/\((토|일)\)/.test(RD.label)?'주말은 없음':'16:10 무렵 나옴')],['all','하루 합본','아침 + 오후']];
  function setEd(k){if(k==='pm'&&!hasPM)k='am';window.EDSEL=k;try{localStorage.setItem('jgm_ed',k)}catch(e){}
   [...bar.children].forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   if(LIVE){pmV.textContent='';const sl=k==='am'?['아침']:k==='pm'?['오후']:['오후','아침'].filter(x=>x==='아침'||hasPM);sl.forEach(x=>{const P=window.newsPaperX(RD.date,x,true);P.querySelectorAll('.pstamp').forEach(e=>e.remove());const pg=P.querySelector('.page');const R0=RD[x==='아침'?'am':'pm'];if(pg&&R0)pg.textContent=RD.label+' '+x+'판 · '+R0.time.split('~')[1]+' 발행';pmV.append(P)});if(k!=='pm'&&window.dayExtras){const X=window.dayExtras();if(X)pmV.append(X)}pmV.hidden=false;nw.hidden=true}
   else if(k==='pm'){if(!pmBuilt&&window.newsPaperX){pmV.textContent='';pmV.append(window.newsPaperX(RD.date,'오후',true));pmBuilt=true}pmV.hidden=false;nw.hidden=true}
   else{pmV.hidden=true;nw.hidden=false;if(window.applyEdition)window.applyEdition()}
-  const ex=$('edEx');if(ex)ex.textContent=RD.label+' · '+(k==='am'?'아침판: 그날 아침 작업이 낸 신문 그대로예요. 오후 숫자는 빠져 있어요.':k==='pm'?'오후판: 아침 이후 달라진 것만 담았어요.':(hasPM?'하루 합본: 오후판 머리기사를 맨 위에, 아침판 기사를 그 아래에 이어 붙였어요.':'하루 합본: 오늘은 오후판이 없는 날(주말)이라 아침판과 같아요.'))}
+  const ex=$('edEx');if(ex)ex.textContent=RD.label+' · '+(k==='am'?'아침판: 그날 아침 작업이 낸 신문 그대로예요. 오후 숫자는 빠져 있어요.':k==='pm'?'오후판: 아침 이후 달라진 것만 담았어요.':(hasPM?'하루 합본: 오후판 머리기사를 맨 위에, 아침판 기사를 그 아래에 이어 붙였어요.':(/\((토|일)\)/.test(RD.label)?'하루 합본: 주말이라 오후판이 없어 아침판과 같아요.':'하루 합본: 오후판은 15:52에 시작해 16시 10분 무렵 나와요. 그 전까지는 아침판과 같아요.')))}
  OPT.forEach(([k,t,sub])=>{const b=mk('button','eb');b.type='button';b.dataset.k=k;b.setAttribute('role','tab');b.append(mk('b',null,t),mk('span',null,sub));if(k==='pm'&&!hasPM)b.disabled=true;b.onclick=()=>{setEd(k);scrollTo(0,0)};bar.append(b)});
  bar.append(mk('span','edex',''));bar.lastChild.id='edEx';
  let k0='all';try{k0=localStorage.getItem('jgm_ed')||'all'}catch(e){}setEd(['am','pm','all'].includes(k0)?k0:'all');
