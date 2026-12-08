@@ -50,6 +50,20 @@ a=s.index(tag)+len(tag);b=s.index('</script>',a)
 s=s[:a]+json.dumps(DY,ensure_ascii=False).replace('</','<\\/')+s[b:]
 # 4) 공개용: 대표실 이름표에서 개인 호칭 빼기
 s=s.replace("plate('대표실 · 마스터'","plate('대표실'")
+# 5) 공개 금지어 검사: 목록은 저장소 밖(비공개)에만 둔다. 걸리면 저장하지 않고 멈춘다
+dp=os.environ.get('JIGUMAP_DENY',os.path.expanduser('~/.jigumap_deny'))
+if os.path.exists(dp):
+    words=[w.strip() for w in open(dp,encoding='utf-8') if w.strip() and not w.startswith('#')]
+    hits=[]
+    targets=[('index.html',s)]+[(os.path.relpath(f,R),open(f,encoding='utf-8').read()) for f in glob.glob(os.path.join(R,'briefs','*.md'))+glob.glob(os.path.join(R,'data','*.json'))]
+    for name,txt in targets:
+        for w in words:
+            if w in txt: hits.append(name+' ← 금지어 '+w[0]+'*'*(len(w)-1))
+    if hits:
+        print('공개 금지어 발견, 빌드 멈춤 (index.html 안 씀):');[print(' -',h) for h in hits];sys.exit(2)
+    print('공개 금지어 검사 통과 ('+str(len(words))+'개)')
+else:
+    print('주의: 공개 금지어 목록 없음('+dp+') → 검사 건너뜀')
 open(P,'w',encoding='utf-8').write(s)
 need=RD['date']+'_아침'
 print('브리핑',len(data),'개 · 기록실',len(ED),'판 · 관제실',RD['date'])
