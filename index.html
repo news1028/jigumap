@@ -2382,5 +2382,14 @@ document.addEventListener('visibilitychange',apply);setInterval(apply,1000)})();
 </script>
 <button type="button" id="toTop" hidden aria-label="맨 위로">▲</button>
 <script>(function(){const b=document.getElementById("toTop");addEventListener("scroll",()=>{b.hidden=scrollY<900},{passive:true});b.onclick=()=>scrollTo({top:0,behavior:"smooth"});document.querySelectorAll(".tabs button").forEach(t=>t.addEventListener("click",()=>scrollTo(0,0)))})();</script>
+<style>.cu{color:#c81e1e;font-weight:600}.cdn{color:#1d4ed8;font-weight:600}</style>
+<script>/* 등락 색: 오름 빨강, 내림 파랑 (한국식) */
+(function(){var RE=/([+−\-]\d[\d,]*(?:\.\d+)?(?:~[+−\-]?\d[\d,]*(?:\.\d+)?)?%p?|[▲△]\s?\d[\d,]*(?:\.\d+)?%?|[▼▽]\s?\d[\d,]*(?:\.\d+)?%?|강세|급등|약세|급락)/g;
+var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,BUTTON:1,CANVAS:1,CODE:1};
+function isUp(t){return /^[+▲△]|강세|급등/.test(t)}
+function run(root){if(!root||!root.querySelectorAll)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;for(var q=p;q&&q!==document.body;q=q.parentNode){if(SKIP[q.tagName]||(q.classList&&(q.classList.contains('cu')||q.classList.contains('cdn')||q.classList.contains('up')||q.classList.contains('dn'))))return 2}RE.lastIndex=0;return RE.test(n.nodeValue)?1:2}}),L=[],n;while(n=w.nextNode())L.push(n);
+L.forEach(function(t){var v=t.nodeValue,f=document.createDocumentFragment(),i=0,m;RE.lastIndex=0;while(m=RE.exec(v)){var s=m[0],k=m.index;if(/^[\-−]/.test(s)){var pc=v[k-1];if(pc&&/[0-9A-Za-z가-힣]/.test(pc))continue}if(k>i)f.append(v.slice(i,k));var sp=document.createElement('span');sp.className=isUp(s)?'cu':'cdn';sp.textContent=s;f.append(sp);i=k+s.length}if(!i)return;if(i<v.length)f.append(v.slice(i));t.parentNode.replaceChild(f,t)})}
+var busy=0;function go(){if(busy)return;busy=1;requestAnimationFrame(function(){['vNews','rB'].forEach(function(id){run(document.getElementById(id))});busy=0})}
+go();new MutationObserver(go).observe(document.body,{childList:true,subtree:true});})();</script>
 </body>
 </html>
