@@ -965,11 +965,11 @@
   },
   {
    "event": "우크라이나",
-   "state": "(변화 없음, 12/9부터) 푸틴 '올해 결산' 12/10 18시(한국)",
+   "state": "(12/10 오후) 러 국방부 12/9 키이우주·자포리자스탈 공격 발표, 랴브코프 '협상 재개 시점 합의 없음'(AP B). (변화 없음, 12/9부터) 푸틴 '올해 결산' 12/10 18시(한국)",
    "next": "푸틴 회견",
    "dday": "D-0",
    "kind": "주목",
-   "changed": false,
+   "changed": true,
    "since_unchanged": "12/9",
    "wake_on": ""
   },
@@ -1085,11 +1085,11 @@
   },
   {
    "event": "AI칩 수출통제",
-   "state": "(변화 없음) 새 BIS 조치 못 찾음",
+   "state": "(12/10 오후) NDAA 최종안에 칩 수출 의회 권한·위치 추적·MATCH Act·원격 접근 허가제(로이터 B), 하원 이르면 이번 주 표결. (변화 없음) 새 BIS 조치 못 찾음",
    "next": "",
    "dday": "",
    "kind": "진행",
-   "changed": false,
+   "changed": true,
    "since_unchanged": "12/7",
    "wake_on": ""
   },
@@ -1121,6 +1121,16 @@
    "kind": "진행",
    "changed": false,
    "since_unchanged": "12/4",
+   "wake_on": ""
+  },
+  {
+   "event": "호주 사이버 공격",
+   "state": "(12/10 오후) 울워스 온라인 판매 중단, NAB 인터넷뱅킹 중단·복구, 호주우정 약 500만 명 유출, 금융당국·ASD 긴급회의(ABC·The Nightly C 둘)",
+   "next": "배후 지목·피해 집계",
+   "dday": "",
+   "kind": "진행",
+   "changed": true,
+   "since_unchanged": "",
    "wake_on": ""
   },
   {
