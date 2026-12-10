@@ -1926,17 +1926,21 @@ const DD=[{"d": "2026-12-04", "t": "22:30", "n": "미국 11월 고용 발표", "
  $('othN').textContent=n+'건'}
 function ddLeft(dstr){if(!dstr)return null;const t=kst();const now=Date.UTC(2026,0,1)+0;const [y,mo,da]=dstr.split('-').map(Number);const a=Date.UTC(y,mo-1,da),nd=new Date(Date.now()+9*36e5),b=Date.UTC(nd.getUTCFullYear(),nd.getUTCMonth(),nd.getUTCDate());return Math.round((a-b)/864e5)}
 function ddPassed(e){if(!e.d)return false;const [y,mo,da]=e.d.split('-').map(Number);const hh=e.t?+e.t.slice(0,2):23,mm=e.t?+e.t.slice(3):59;return Date.UTC(y,mo-1,da,hh-9,mm)<Date.now()}
-function renderDD(){const box=document.querySelector('.ddp .dday');if(!box)return;box.textContent='';
- const L=DD.map((e,ix)=>({...e,ix,l:ddLeft(e.d),ps:ddPassed(e)&&!e.r})).sort((a,b)=>{const k=x=>x.ps?-1:x.l===null?99:x.l<0?999+(-x.l):x.l;return k(a)-k(b)});
- L.forEach(e=>{const lv=e.ps?'chk':e.l===null?'q':e.l<0?'past':e.l===0?'l0':e.l<=3?'l1':e.l<=7?'l2':'l3';const b=el('button','dd '+lv);b.type='button';
-  b.append(el('b',null,e.ps?'확인':e.l===null?'?':e.l<0?'지남':e.l===0?'D-DAY':'D-'+e.l),el('span','nm',e.n+(e.ps?' — 결과 확인 필요':'')),el('span','dt',e.d?(+e.d.slice(5,7))+'/'+(+e.d.slice(8))+(e.t?' '+e.t:'')+(e.ps?' · 이미 지남, 아직 반영 못 함':''):'날짜 없음'));
+let DDB='12/4';function ddDay(){try{const Y=JSON.parse(document.getElementById('dayData').textContent);if(!Y||!Y.situation)return null;const dm=+String(Y.date).slice(5,7),dy=+String(Y.date).slice(0,4);DDB=(+String(Y.date).slice(5,7))+'/'+(+String(Y.date).slice(8));const out=[];
+ Y.situation.forEach(x=>{if(x.kind==='관망')return;if(x.kind==='종료'){out.push({n:x.event,s:x.state,r:1,done:1});return}const m=String(x.next||'').match(/(\d{1,2})\/(\d{1,2})/);if(!m)return;let y=dy;if(+m[1]<dm-6)y++;const t=String(x.next).match(/(\d{1,2})시/);out.push({d:y+'-'+String(m[1]).padStart(2,'0')+'-'+String(m[2]).padStart(2,'0'),t:t?String(t[1]).padStart(2,'0')+':00':'',n:x.event,s:x.state,nx:x.next,kd:x.kind,r:1})});return out}catch(e){return null}}
+function renderDD(){document.querySelectorAll('.ddp.live .dday').forEach(renderDD1)}
+function renderDD1(box){box.textContent='';
+ const SRC=ddDay()||DD;const L=SRC.map((e,ix)=>({...e,ix,l:ddLeft(e.d),ps:ddPassed(e)&&!e.r})).sort((a,b)=>{const k=x=>x.done?-2:x.ps?-1:x.l===null?99:x.l<0?999+(-x.l):x.l;return k(a)-k(b)});
+ L.forEach(e=>{const lv=e.done?'past':e.ps?'chk':e.l===null?'q':e.l<0?'past':e.l===0?'l0':e.l<=3?'l1':e.l<=7?'l2':'l3';const b=el('button','dd '+lv);b.type='button';
+  if(e.done){b.append(el('b',null,'결과'),el('span','nm',e.n),el('span','dt',e.s));b.onclick=()=>openDD(e);box.append(b);return}
+  b.append(el('b',null,e.ps?'확인':e.l===null?'?':e.l<0?'지남':e.l===0?'D-DAY':'D-'+e.l),el('span','nm',e.n+(e.ps?' — 결과 확인 필요':'')),el('span','dt',e.d?(+e.d.slice(5,7))+'/'+(+e.d.slice(8))+(e.t?' '+e.t:'')+(e.l<0&&e.r?' · 결과는 다음 브리핑에서':'')+(e.ps?' · 이미 지남, 아직 반영 못 함':''):'날짜 없음'));
   b.onclick=()=>openDD(e);box.append(b)})}
 function openDD(e){const B=$('ddBox');B.textContent='';const x=el('button','x','닫기');x.onclick=()=>$('ddDlg').classList.remove('on');B.append(x);
- B.append(el('div','k',e.ps?'이미 지났는데 결과를 아직 반영 못 했어요 · 다음 아침 브리핑(07:50)에서 확인':e.l===null?'날짜 없음':e.l<0?'지난 일정 · 결과는 다음 브리핑에서 확인':e.l===0?'오늘':e.l+'일 남음'),el('h2',null,e.n));
+ B.append(el('div','k',e.done?'끝난 일 · 결과':e.ps?'이미 지났는데 결과를 아직 반영 못 했어요 · 다음 아침 브리핑(07:50)에서 확인':e.l===null?'날짜 없음':e.l<0?'지난 일정 · 결과는 다음 브리핑에서 확인':e.l===0?'오늘':e.l+'일 남음'),el('h2',null,e.n));
  const sec=(t,c)=>{B.append(el('h3',null,t));if(Array.isArray(c)){const u=el('ul');c.forEach(s=>u.append(el('li',null,s)));B.append(u)}else B.append(el('p',null,c))};
- sec('지금 상태 (12/4 브리핑 기준)',e.s);sec('어떤 영향이 있나 (해석)',e.i);sec('이게 보이면 흐름이 바뀌어요',e.w);if(e.sc)sec('관련 시나리오',e.sc);
+ sec((e.done?'결과':'지금 상태')+' ('+DDB+' 브리핑 기준)',e.s);if(e.nx)sec('다음',e.nx);if(e.i)sec('어떤 영향이 있나 (해석)',e.i);if(e.w)sec('이게 보이면 흐름이 바뀌어요',e.w);if(e.sc)sec('관련 시나리오',e.sc);
  B.append(el('p','nt','투자 권유가 아니라 흐름 정리예요. 영향은 가능성이고, 실제로 그렇게 된다는 뜻은 아니에요.'));$('ddDlg').classList.add('on');x.focus()}
-renderDD();setInterval(renderDD,60000);
+renderDD();addEventListener("DOMContentLoaded",renderDD);setInterval(renderDD,60000);
 $('ddDlg').addEventListener('click',e=>{if(e.target===$('ddDlg'))$('ddDlg').classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ddDlg').classList.remove('on')});
 
@@ -2117,7 +2121,7 @@ function restyleBadges(root){root.querySelectorAll('.paper .dk .tA,.paper .dk .t
   briefs.forEach(b=>{const pc=el('div','pc pwide');pc.append(el('div','dk','그 밖에 · 짧게'));b.n.forEach(n=>pc.append(n));PP.append(pc)});
   const ft=el('div','pft');ft.append(el('span',null,'원문: claude/브리핑/'+d+'_'+slot+'.md'),el('span','pr','투자 권유가 아니라 흐름 정리'));PP.append(ft);
   const seen=new Set();rest.forEach((sc,k)=>{const key=sc.t;if(!sc.n.length)return;let pn;if(seen.has(key)){pn=[...C.children].find(x=>x.dataset.k===key)}if(!pn){pn=el('div','pn raw');pn.dataset.k=key;const h=el('h2');h.append(el('span',null,sc.t||'기타'),el('span','st',(slot==='오후'?'오후판':'아침판')+' 원문 그대로'));pn.append(h,el('div','rawb'));(/채점|상태판|전환 신호/.test(key)?C2:C).append(pn);seen.add(key)}sc.n.forEach(n=>pn.querySelector('.rawb').append(n))});
-  {const sb=rest.find(x=>/상태판/.test(x.t));const tb=sb&&sb.n.find(x=>x.querySelector&&x.querySelector('table'));if(tb){const pn=el('div','pn span2 ddp');const h=el('h2');h.append(el('span',null,'상황판 · 이 판의 분기점'),el('span','st',mdl(d)+' 기준'));pn.append(h);const dv=el('div','dday');const base=Date.UTC(2026,+d.slice(5,7)-1,+d.slice(8));
+  {const sb=rest.find(x=>/상태판/.test(x.t));const tb=sb&&sb.n.find(x=>x.querySelector&&x.querySelector('table'));let LV=false;try{LV=JSON.parse($('dayData').textContent).date===d}catch(e){}if(LV){const pn=el('div','pn span2 ddp live');const h=el('h2');h.append(el('span',null,'상황판 · 이 판의 분기점'),el('span','st',mdl(d)+' 기준'));pn.append(h);const dv=el('div','dday');pn.append(dv);C2.prepend(pn);setTimeout(()=>renderDD1(dv),0)}else if(tb){const pn=el('div','pn span2 ddp');const h=el('h2');h.append(el('span',null,'상황판 · 이 판의 분기점'),el('span','st',mdl(d)+' 기준'));pn.append(h);const dv=el('div','dday');const base=Date.UTC(2026,+d.slice(5,7)-1,+d.slice(8));
    [...tb.querySelectorAll('tbody tr')].forEach(r=>{const c=r.children;if(c.length<3)return;const nx=c[2].textContent.trim();const mm=nx.match(/(\d{1,2})\/(\d{1,2})/);let lab='?',cl='q';if(/오늘|D-0/.test(nx)&&!mm){lab='D-0';cl='l1'}if(mm){let y=2026;if(+mm[1]<+d.slice(5,7)-6)y=2027;const dd=Math.round((Date.UTC(y,+mm[1]-1,+mm[2])-base)/864e5);lab=dd<0?'지남':'D-'+dd;cl=dd<=1?'l1':dd<=7?'l2':'l3'}
     const b=el('button','dd '+cl);b.type='button';b.title=c[1].textContent.trim();b.append(el('b',null,lab),el('span','nm',c[0].textContent.trim()),el('span','dt',nx));dv.append(b)});pn.append(dv);C2.prepend(pn)}}
   if(!C2.children.length){C2.remove();W.classList.add('one1')}const box=el('div','nvw');box.append(W);chips(box);return box}
