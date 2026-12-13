@@ -2049,6 +2049,7 @@ function restyleBadges(root){root.querySelectorAll('.paper .dk .tA,.paper .dk .t
  const sum=(i)=>SC.reduce((a,r)=>a+r[i],0);const M=sum(1),P=sum(2),W=sum(3),B=sum(4);
  const K=[['발행한 판',ED.length+'개','11/26 첫 회부터'],['예측 채점',M+'·'+P+'·'+W,'맞음·부분·틀림 (맞음 중 기본값 '+B+')'],['확인 못 함',RU[RU.length-1][3]+'/'+RU[RU.length-1][2],'최근 실행 '+Math.round(RU[RU.length-1][3]/RU[RU.length-1][2]*100)+'% · 기준선 38%'],['평균 실행 시간',Math.round(RU.reduce((a,r)=>a+r[1],0)/RU.length)+'분','실행 '+RU.length+'회 기록'],['반복 오류 기록',ER.length+'개','고친 방법과 함께']];
  const kb=$('aKpi');K.forEach(([k,v,s])=>{const d=el('div','kp');d.append(el('div','kk',k),el('div','kv',v),el('div','ks',s));kb.append(d)});
+ {const w=el('p','snote');w.style.cssText='border:2px solid #c0392b;padding:8px 10px;margin:8px 0;color:#c0392b;background:#fff4f2';w.textContent='주의: "발행한 판"만 매일 자동으로 바뀌어요. 예측 채점·확인 못 함·평균 실행 시간과 아래 코스피·주제 그래프는 12/4까지 손으로 넣은 값이라 그 뒤로 멈춰 있어요. 최신 숫자는 그날 뉴스 탭의 검증 메모를 보세요(자동 연결은 편집장 할 일).';kb.after(w)}
  $('aCnt').textContent=ED.length+'판 · 전문 '+Object.keys(JSON.parse($('briefData').textContent)).length+'판 열람 가능';
  const BD=JSON.parse($('briefData').textContent);const keyOf=(d,slot)=>d+'_'+slot;
  const ORD=[];ED.forEach(([d,wd,slot])=>{if(BD[keyOf(d,slot)])ORD.push([d,wd,slot])});ORD.reverse();
