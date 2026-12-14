@@ -19,6 +19,13 @@ data={}
 for f in sorted(glob.glob(os.path.join(R,'briefs','*.md'))):
     md=open(f,encoding='utf-8').read()
     md=re.sub(r'(?m)^(?!\s*[-|]|\s*$)(.+)\n(- )',r'\1\n\n\2',md);md=re.sub(r'^# .*\n','',md,count=1)
+    # 표 앞에 빈 줄이 없으면 표로 안 읽히므로 빈 줄을 넣는다
+    _L=md.split('\n');_o=[]
+    for _i,_x in enumerate(_L):
+        if _x.lstrip().startswith('|') and _i+1<len(_L) and set(_L[_i+1].replace('|','').replace(':','').strip())<={'-'} and _L[_i+1].strip().startswith('|') and _o and _o[-1].strip() and not _o[-1].lstrip().startswith('|'):
+            _o.append('')
+        _o.append(_x)
+    md='\n'.join(_o)
     h=markdown.markdown(md,extensions=['tables','sane_lists']).replace('<a href=','<a target="_blank" rel="noopener" href=')
     h=h.replace('<table>','<div class="rtw"><table>').replace('</table>','</table></div>')
     data[os.path.basename(f)[:-3]]=h
