@@ -25,6 +25,8 @@ for f in sorted(glob.glob(os.path.join(R,'briefs','*.md'))):
         if _x.lstrip().startswith('|') and _i+1<len(_L) and set(_L[_i+1].replace('|','').replace(':','').strip())<={'-'} and _L[_i+1].strip().startswith('|') and _o and _o[-1].strip() and not _o[-1].lstrip().startswith('|'):
             _o.append('')
         _o.append(_x)
+        if _x.lstrip().startswith('|') and _i+1<len(_L) and _L[_i+1].strip() and not _L[_i+1].lstrip().startswith('|'):
+            _o.append('')  # 표 바로 뒤 줄이 표에 섞이지 않게
     md='\n'.join(_o)
     h=markdown.markdown(md,extensions=['tables','sane_lists']).replace('<a href=','<a target="_blank" rel="noopener" href=')
     h=h.replace('<table>','<div class="rtw"><table>').replace('</table>','</table></div>')
