@@ -2396,5 +2396,71 @@ function run(root){if(!root||!root.querySelectorAll)return;var w=document.create
 L.forEach(function(t){var v=t.nodeValue,f=document.createDocumentFragment(),i=0,m;RE.lastIndex=0;while(m=RE.exec(v)){var s=m[0],k=m.index;if(/^[\-−]/.test(s)){var pc=v[k-1];if(pc&&/[0-9A-Za-z가-힣]/.test(pc))continue}if(k>i)f.append(v.slice(i,k));var sp=document.createElement('span');sp.className=isUp(s)?'cu':'cdn';sp.textContent=s;f.append(sp);i=k+s.length}if(!i)return;if(i<v.length)f.append(v.slice(i));t.parentNode.replaceChild(f,t)})}
 var busy=0;function go(){if(busy)return;busy=1;requestAnimationFrame(function(){['vNews','rB'].forEach(function(id){run(document.getElementById(id))});busy=0})}
 go();new MutationObserver(go).observe(document.body,{childList:true,subtree:true});})();</script>
+<style>
+.rsrc{font-size:12.5px;color:#8a7a62;font-weight:400}
+.rsrc a{color:#5b78b8!important}
+.rxsc{list-style:none;padding:0!important;margin:8px 0 12px!important;display:grid;gap:9px}
+.rxsc>li{border:2px solid #2a1f14;background:#fffaf0;padding:9px 12px;margin:0!important;line-height:1.55}
+.rxsc .h{display:flex;gap:8px;align-items:baseline}
+.rxsc .n{color:#8a5a32;flex:none;font-size:13px}
+.rxsc .m{font-weight:700;font-size:16px;line-height:1.35}
+.rxsc .b{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.rxsc .b .p{margin:0;font:11.5px Galmuri11,sans-serif;padding:2px 7px;border:2px solid #2a1f14;background:#dfe6ea;color:#1b1410}.rxsc .b .p.ph{background:#d93a2b;color:#fff}.rxsc .b .p.pmh{background:#f08a4b;color:#fff}.rxsc .b .p.pm{background:#f5c842}.rxsc .b .p.plm{background:#bfe3c0}
+.rxsc .tg{font:11.5px Galmuri11,sans-serif;padding:2px 6px;border:2px solid #2a1f14;background:#fff}
+.rxsc .tg.s{background:#ffd23f}.rxsc .tg.d{background:#e9e3d6;color:#6b5a48}
+.rxsc .d{font-size:13px;color:#6b5a48}
+.rxsc .nt{font-size:12.5px;color:#8a7a62;margin-top:2px}
+.rxsc .j{margin-top:5px;font-size:14px;line-height:1.55}
+.rxsc .j b{color:#8a5a32;font-weight:600;margin-right:3px}
+.rxsc>li.q{background:transparent;border-style:dashed;color:#6b5a48;font-size:14px}
+.rxdy{list-style:none;padding:0!important;margin:8px 0 12px!important}
+.rxdy>li{margin:0 0 12px!important;padding:0}
+.rxdy .dh{display:inline-block;font:13px Galmuri11,sans-serif;background:#2a1b12;color:#ffe2a8;padding:3px 9px;margin-bottom:5px}
+.rxdy .ev{list-style:none;padding:0!important;margin:0!important;border-left:3px solid #c25a00}
+.rxdy .ev li{margin:0 0 6px!important;padding:2px 0 2px 11px;line-height:1.55;font-size:14.5px}
+.rxdy .tm{font-weight:700;color:#b5442c;margin-right:5px;white-space:nowrap}
+</style>
+<script>/* 원문 패널: 시나리오 목록 → 카드, 일정 목록 → 날짜별, 출처 괄호는 작게 */
+(function(){
+var SRC=/(^|[\s,·])(A|B|C|D|E)(원문|재게재)?(?=$|[\s,·)'])|단일|관영|같은 출처|오후판|아침판/;
+function txt(h){var d=document.createElement('div');d.innerHTML=h;return d.textContent}
+function split(h,seps){var out=[],sp=[],cur='',d=0,i=0;while(i<h.length){var c=h[i];if(c==='<'){var j=h.indexOf('>',i);if(j<0)j=h.length-1;cur+=h.slice(i,j+1);i=j+1;continue}
+ if(c==='(')d++;else if(c===')'&&d>0)d--;
+ if(d===0){var hit=null;for(var k=0;k<seps.length;k++)if(h.substr(i,seps[k].length)===seps[k]){hit=seps[k];break}if(hit){out.push(cur);sp.push(hit);cur='';i+=hit.length;continue}}
+ cur+=c;i++}out.push(cur);return{p:out,s:sp}}
+function mute(h){var out='',d=0,st=-1,i=0;while(i<h.length){var c=h[i];if(c==='<'){var j=h.indexOf('>',i);if(j<0)j=h.length-1;if(d===0)out+=h.slice(i,j+1);i=j+1;continue}
+ if(c==='('){if(d===0)st=i;d++;i++;continue}
+ if(c===')'&&d>0){d--;if(d===0){var g=h.slice(st,i+1);out+=SRC.test(txt(g))?'<span class="rsrc">'+g+'</span>':g}i++;continue}
+ if(d===0)out+=c;i++}
+ if(d>0)out+=h.slice(st);return out}
+function pcls(p){return /높음/.test(p)&&/중간/.test(p)?'pmh':/높음/.test(p)?'ph':/낮음/.test(p)&&/중간/.test(p)?'plm':/중간/.test(p)?'pm':'pl'}
+function prevText(ul){var p=ul.previousElementSibling;return p?p.textContent:''}
+function scen(ul){var lis=[].slice.call(ul.children),ok=0;
+ lis.forEach(function(li){var r=split(li.innerHTML.trim(),[' · ']),a=r.p;
+  if(a.length<5||!/^\s*\d+\s/.test(txt(a[0]))){li.className='q';li.innerHTML=mute(li.innerHTML);return}
+  ok++;var m=txt(a[0]).match(/^\s*(\d+)\s+(.*)$/),name=a[0].replace(/^\s*\d+\s+/,''),pr=a[1],pt=txt(pr),pm=pt.match(/^([^(]*)(\((.*)\))?\s*$/),pv=(pm?pm[1]:pt).trim(),note=pm&&pm[3]?pm[3]:'';
+  var due=txt(a[3]),sh=/\[단기\]/.test(due)||/\[단기\]/.test(name),df=/\[기본값\]/.test(name);due=due.replace(/\[단기\]/,'').trim();name=name.replace(/\s*\[기본값\]/,'');
+  var judge=a.slice(4).join(' · ');
+  li.innerHTML='<div class="h"><span class="n">#'+m[1]+'</span><span class="m">'+name+'</span></div>'+
+   '<div class="b"><span class="p '+pcls(pv)+'">'+pv+'</span>'+(sh?'<span class="tg s">단기</span>':'')+(df?'<span class="tg d">기본값</span>':'')+'</div>'+
+   '<div class="d">등록 '+txt(a[2]).trim()+' · 기준일 '+due+'</div>'+(note?'<div class="nt">바뀜: '+note+'</div>':'')+
+   '<div class="j"><b>이게 나오면 맞음</b>'+mute(judge)+'</div>'});
+ if(ok)ul.classList.add('rxsc')}
+var DAY=/^\s*(\d{1,2}\/\d{1,2}\([월화수목금토일]\))\s*/;
+function sched(ul){[].slice.call(ul.children).forEach(function(li){var h=li.innerHTML.trim(),m=txt(h).match(DAY);if(!m)return;
+  var rest=h.replace(DAY,''),r=split(rest,[' / ',' · ']),ev=[],cur=mute(r.p[0]);
+  for(var k=1;k<r.p.length;k++){var nx=mute(r.p[k]);if(r.s[k-1]===' / '||/<\/span>\s*$/.test(cur)&&/class="rsrc"/.test(cur)){ev.push(cur);cur=nx}else cur+=r.s[k-1]+nx}
+  ev.push(cur);
+  li.innerHTML='<div class="dh">'+m[1]+'</div><ul class="ev">'+ev.map(function(e){return '<li>'+e.replace(/^\s*(\d{1,2}:\d{2}(?:\s*KST)?)\s+/,'<span class="tm">$1</span>')+'</li>'}).join('')+'</ul>'});
+ ul.classList.add('rxdy')}
+function run(){document.querySelectorAll('.pn.raw .rawb ul:not([data-rx])').forEach(function(ul){if(ul.closest('[data-rx] ul'))return;ul.setAttribute('data-rx','1');
+ try{var lis=[].slice.call(ul.children);
+  if(/이름\s*·\s*가능성/.test(prevText(ul)))scen(ul);
+  else if(lis.length&&lis.every(function(li){return DAY.test(li.textContent)}))sched(ul);
+  else lis.forEach(function(li){if(!li.querySelector('ul,table'))li.innerHTML=mute(li.innerHTML)})
+ }catch(e){}})}
+var bz=0;function go(){if(bz)return;bz=1;requestAnimationFrame(function(){run();bz=0})}
+go();new MutationObserver(go).observe(document.body,{childList:true,subtree:true});})();</script>
+
 </body>
 </html>
