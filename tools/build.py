@@ -57,6 +57,41 @@ if os.path.exists(dp):
 tag='<script type="application/json" id="dayData">'
 a=s.index(tag)+len(tag);b=s.index('</script>',a)
 s=s[:a]+json.dumps(DY,ensure_ascii=False).replace('</','<\\/')+s[b:]
+# 3-2) 기록실 숫자 자동 누적: data/history.json (없으면 페이지의 옛 값으로 시작)
+#      실행 기록(run.json am/pm) · 채점(day.json stats.score) · 코스피 종가(오후판 원문)를 날짜별로 덮어 쓰며 쌓는다
+def _md(d): return str(int(d[5:7]))+'/'+str(int(d[8:10]))
+def _jsarr(name):
+    i=s.index(','+name+'=')+len(name)+2;v,_=json.JSONDecoder().raw_decode(s,i);return v
+def _jsset(name,val):
+    global s
+    i=s.index(','+name+'=')+len(name)+2;_,e=json.JSONDecoder().raw_decode(s,i);s=s[:i]+json.dumps(val,ensure_ascii=False)+s[e:]
+hp=os.path.join(R,'data','history.json')
+H=json.load(open(hp,encoding='utf-8')) if os.path.exists(hp) else {'runs':_jsarr('RU'),'score':_jsarr('SC'),'kospi':_jsarr('KO')}
+def _up(lst,row):
+    for j,x in enumerate(lst):
+        if x[0]==row[0]: lst[j]=row;return
+    lst.append(row)
+for slot,k in (('아침','am'),('오후','pm')):
+    x=RD.get(k)
+    if isinstance(x,dict) and isinstance(x.get('min'),(int,float)) and x.get('verify'):
+        _up(H['runs'],[_md(RD['date'])+' '+slot,x['min'],x['verify'],x.get('miss') or 0])
+if DY and isinstance((DY.get('stats') or {}).get('score'),dict):
+    c=DY['stats']['score'];_up(H['score'],[_md(DY['date']),c.get('맞음',0),c.get('부분',0),c.get('틀림',0),c.get('기본값',0)])
+_kre=re.compile(r'([0-9],[0-9]{3}\.[0-9]{2})\s*\((?:[+\-−][0-9.,]+p,\s*)?([+\-−][0-9.]+)%')
+for f in sorted(glob.glob(os.path.join(R,'briefs','*_오후.md'))):
+    d=os.path.basename(f)[:10]
+    if d<'2026-12-05': continue
+    for line in open(f,encoding='utf-8'):
+        if '코스피' not in line: continue
+        t=line[line.index('코스피'):];m=_kre.search(t)
+        if m and '장중' not in t[:m.start()][-12:]:
+            _up(H['kospi'],[_md(d),float(m.group(1).replace(',','')),float(m.group(2).replace('−','-'))]);break
+def _key(r):
+    a=r[0].split()[0].split('/');m=int(a[0]);return (m+12 if m<11 else m,int(a[1]),r[0])
+for k in ('runs','score','kospi'): H[k].sort(key=_key)
+open(hp,'w',encoding='utf-8').write(json.dumps(H,ensure_ascii=False,indent=0))
+_jsset('RU',H['runs']);_jsset('SC',H['score']);_jsset('KO',H['kospi'])
+print('기록실 숫자: 실행',len(H['runs']),'· 채점',len(H['score']),'일 · 코스피',len(H['kospi']),'일')
 # 4) 공개용: 대표실 이름표에서 개인 호칭 빼기
 s=s.replace("plate('대표실 · 마스터'","plate('대표실'")
 # 5) 공개 금지어 검사: 목록은 저장소 밖(비공개)에만 둔다. 걸리면 저장하지 않고 멈춘다
