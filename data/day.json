@@ -875,12 +875,12 @@
   },
   {
    "event": "증안펀드",
-   "state": "집행 보도 없음",
-   "next": "12/23",
+   "state": "금감원장 '지금 운용되고 있는 건 분명'(12/21, 데일리안·쿠키뉴스 C), 규모·매수 내역 미공개, 증액 자율 논의 중",
+   "next": "증액 규모 발표",
    "dday": "",
-   "kind": "관망",
-   "changed": false,
-   "since_unchanged": "12/20",
+   "kind": "진행",
+   "changed": true,
+   "since_unchanged": "",
    "wake_on": ""
   },
   {
