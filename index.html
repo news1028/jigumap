@@ -1116,7 +1116,7 @@ html body #vNews .cc-g b{display:block;font:12px Galmuri11,sans-serif;font-weigh
 #vNews.capmode .ncol>.pn{width:auto!important;max-width:none!important;align-self:stretch!important;margin:0!important}
 #vNews.capmode .ddp .dday{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
 #vNews.capmode #pmV{max-width:820px!important}
-#vNews.capmode .pst{overflow:hidden!important;scrollbar-width:none}#vNews.capmode .pst::-webkit-scrollbar{display:none}
+#vNews.capmode .pst{overflow:hidden!important;scrollbar-width:none}.capmode .dxw{width:820px!important;max-width:820px!important;margin-left:auto!important;margin-right:auto!important;display:flex!important;flex-direction:column;gap:22px}.capmode .dxw>.pn{width:auto!important;max-width:none!important;margin:0!important}#vNews.capmode .pst::-webkit-scrollbar{display:none}
 #capOv{position:fixed;inset:0;z-index:9999;background:rgba(20,12,8,.82);overflow:auto;padding:20px 12px}
 #capOv .cbox{color:#2a1b12;max-width:860px;margin:0 auto;background:#fbf4e2;padding:14px 16px 20px;box-shadow:0 0 0 4px #2a1b12}
 #capOv .ctop{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-20px;background:#fbf4e2;padding:6px 0;z-index:2}
@@ -2363,17 +2363,35 @@ document.addEventListener('visibilitychange',apply);setInterval(apply,1000)})();
  const ov=document.createElement('div');ov.id='capOv';ov.hidden=true;ov.innerHTML='<div class="cbox"><div class="ctop"><b id="capT">이미지 만드는 중…</b><button type="button" id="capX">닫기</button></div><p class="chint" id="capH"></p><div id="capL"></div></div>';document.body.append(ov);
  $('capX').onclick=()=>{ov.hidden=true;document.body.style.overflow=''};
  const NAME={'front':'1면','ddp':'상황판','intg':'통합 라인과 렌즈','secf':'섹터 자본 흐름','mkt':'시장 숫자','oth':'그 밖의 소식','raw':'오후판 원문'};
- function label(el,i){for(const k in NAME)if(el.classList.contains(k)){if(k==='raw'){const h=el.querySelector('h2 span');return (h?h.textContent:'원문').split('(')[0].replace(/[^0-9A-Za-z가-힣 ._-]/g,' ').replace(/\s+/g,' ').trim().slice(0,24)}return NAME[k]}return '판 '+(i+1)}
+ function label(el,i){if(el.classList.contains('dx')){const t=(el.querySelector('h2')||{}).textContent||'';if(/^통합 라인/.test(t))return '통합 라인 흐름과 렌즈';if(/^시나리오판/.test(t))return '시나리오판 상황판';if(/^그 밖의 소식/.test(t))return '그 밖의 소식 전체'}for(const k in NAME)if(el.classList.contains(k)){if(k==='raw'){const h=el.querySelector('h2 span');return (h?h.textContent:'원문').split('(')[0].replace(/[^0-9A-Za-z가-힣 ._-]/g,' ').replace(/\s+/g,' ').trim().slice(0,24)}return NAME[k]}return '판 '+(i+1)}
  btn.onclick=async()=>{const ed=window.EDSEL||'all';const edN=ed==='am'?'아침판':ed==='pm'?'오후판':'하루 합본';const dd=RD.date.slice(5).replace('-','');
   ov.hidden=false;document.body.style.overflow='hidden';$('capT').textContent=edN+' 이미지 만드는 중…';$('capL').textContent='';$('capH').textContent='잠깐만요. 판이 길면 10초쯤 걸려요.';
   const V=$('vNews');V.classList.add('capmode');await new Promise(r=>setTimeout(r,350));
   const root=(ed==='pm'||window.NEWS_LIVE)?$('pmV'):V.querySelector(':scope > .nwrap');
-  const panels=[...root.querySelectorAll('.ncol > .pn')].filter(e=>e.offsetHeight>0).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);
+  const h2t=e=>((e.querySelector('h2')||{}).textContent||'').trim();
+  const ncol=[...root.querySelectorAll('.ncol > .pn')].filter(e=>e.offsetHeight>0).sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top);
+  const dx=[...root.querySelectorAll('.dxw > .pn.dx')];
+  const intg=dx.find(e=>/^통합 라인/.test(h2t(e))),scn=dx.find(e=>/^시나리오판/.test(h2t(e))),oth=dx.find(e=>/^그 밖의 소식/.test(h2t(e)));
+  /* 순서: 신문 칸 그대로, 원문 '통합 라인' 자리에는 흐름·렌즈만 남긴 통합 라인, 끝에 시나리오판·상황판과 그 밖의 소식(모두 펼침) */
+  const panels=[];let put=false;
+  ncol.forEach(e=>{if(intg&&e.classList.contains('raw')&&/^통합 라인/.test(h2t(e))){if(!put){panels.push(intg);put=true}return}panels.push(e)});
+  if(intg&&!put){let k=-1;panels.forEach((e,j)=>{if(e.classList.contains('front'))k=j});panels.splice(k+1,0,intg)}
+  if(scn)panels.push(scn);if(oth)panels.push(oth);
+  const undo=[];
+  const keepI=c=>c.tagName==='H2'||c.classList.contains('flw')||(c.classList.contains('bx')&&/^오늘의 렌즈/.test(c.textContent.trim()));
+  if(intg)[...intg.children].forEach(c=>{if(!keepI(c)){const d=c.style.display;c.style.display='none';undo.push(()=>{c.style.display=d})}});
+  [scn,oth].forEach(P=>P&&P.querySelectorAll('details:not([open])').forEach(d=>{d.open=true;undo.push(()=>{d.open=false})}));
+  /* 글꼴: 구글 웹글꼴은 이미지 안에 안 들어가 제목이 넘쳐 겹치므로, 저장하는 동안만 기기 글꼴로 바꿔 화면과 이미지 글꼴을 맞춘다 */
+  const SERIF='"Noto Serif CJK KR","Source Han Serif K","AppleMyungjo","Nanum Myeongjo","Batang",serif',SANS='-apple-system,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+  panels.forEach(P=>[P,...P.querySelectorAll('*')].forEach(e=>{const f=getComputedStyle(e).fontFamily||'';const nf=/^["']?Noto Serif KR/.test(f)?SERIF:/^["']?(Noto Sans KR|Space Grotesk)/.test(f)?SANS:null;if(nf){const o=e.style.fontFamily;e.style.fontFamily=nf;undo.push(()=>{e.style.fontFamily=o})}}));
+  await new Promise(r=>setTimeout(r,250));
   const out=[];
   try{for(let i=0;i<panels.length;i++){$('capT').textContent=edN+' 이미지 만드는 중… '+(i+1)+'/'+panels.length;
-    const cv0=await htmlToImage.toCanvas(panels[i],{pixelRatio:2,style:{margin:'0'}});const cv1=document.createElement('canvas');cv1.width=cv0.width;cv1.height=cv0.height;const g1=cv1.getContext('2d');g1.fillStyle='#f6efdd';g1.fillRect(0,0,cv1.width,cv1.height);g1.drawImage(cv0,0,0);const url=cv1.toDataURL('image/jpeg',.9);const blob=await new Promise(r=>cv1.toBlob(r,'image/jpeg',.9));
+    const W=panels[i].offsetWidth||820,Hh=panels[i].offsetHeight||1000,pr=Math.max(1,Math.min(2,Math.sqrt(14e6/(W*Hh))));
+    const cv0=await htmlToImage.toCanvas(panels[i],{pixelRatio:pr,style:{margin:'0'}});const cv1=document.createElement('canvas');cv1.width=cv0.width;cv1.height=cv0.height;const g1=cv1.getContext('2d');g1.fillStyle='#f6efdd';g1.fillRect(0,0,cv1.width,cv1.height);g1.drawImage(cv0,0,0);const url=cv1.toDataURL('image/jpeg',.9);const blob=await new Promise(r=>cv1.toBlob(r,'image/jpeg',.9));
     out.push([label(panels[i],i),url,blob])}}
   catch(e){$('capH').textContent='이미지를 만들지 못했어요: '+(e&&e.message||e)}
+  undo.reverse().forEach(f=>{try{f()}catch(e){}});
   V.classList.remove('capmode');
   $('capT').textContent=edN+' · '+out.length+'장';
   let DL=null;try{DL=window.claude&&claude.use?await claude.use('downloads'):null}catch(e){DL=null}
