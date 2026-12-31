@@ -42,7 +42,7 @@ async def main():
             wide: [...document.querySelectorAll('#vNews table')].filter(t=>t.getBoundingClientRect().width>420).length,
             sc: document.querySelectorAll('.rxsc > li, .scl .sc').length,
             code: news?(news.innerText.match(/\\[native code\\]|function \\w+\\(\\)|undefined|\\[object Object\\]/g)||[]).length:0,
-            qmark: news?(news.innerText.match(/입력 \?|통과 \?/g)||[]).length:0
+            qmark: news?(news.innerText.match(/입력 \\?|통과 \\?/g)||[]).length:0
           }}"""
         r = await pg.evaluate(js)
         await pg.screenshot(path='/tmp/jigumap_check_news.png')
