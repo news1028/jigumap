@@ -21,6 +21,8 @@ async def main():
         pg = await b.new_page(viewport={'width': 390, 'height': 844}, device_scale_factor=2)
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e).splitlines()[0][:150]))
+        # 바깥 글꼴·CDN 요청은 막는다(예약 실행 환경에서 프록시 403으로 시간 초과가 나던 원인)
+        await pg.route('**/*', lambda rt: rt.continue_() if rt.request.url.startswith(('file:', 'data:', 'blob:')) else rt.abort())
         await pg.goto('file://' + os.path.join(R, 'index.html'))
         await pg.wait_for_timeout(1500)
         for btn in await pg.query_selector_all('button:has-text("닫기")'):
@@ -38,7 +40,9 @@ async def main():
             ddItems: document.querySelectorAll('.ddlive .dday > *').length,
             pipes: news?(news.innerText.match(/\\|\\s*---/g)||[]).length:0,
             wide: [...document.querySelectorAll('#vNews table')].filter(t=>t.getBoundingClientRect().width>420).length,
-            sc: document.querySelectorAll('.rxsc > li, .scl .sc').length
+            sc: document.querySelectorAll('.rxsc > li, .scl .sc').length,
+            code: news?(news.innerText.match(/\\[native code\\]|function \\w+\\(\\)|undefined|\\[object Object\\]/g)||[]).length:0,
+            qmark: news?(news.innerText.match(/입력 \?|통과 \?/g)||[]).length:0
           }}"""
         r = await pg.evaluate(js)
         await pg.screenshot(path='/tmp/jigumap_check_news.png')
@@ -48,9 +52,11 @@ async def main():
         if r['pipes']: bad.append(f"표가 글자 그대로 보임 {r['pipes']}곳")
         if r['wide']: bad.append(f"폰 폭을 넘는 표 {r['wide']}개")
         if r['sc'] == 0: bad.append('시나리오 카드 0개')
+        if r['code']: bad.append(f"글 대신 코드 조각이 보임 {r['code']}곳(day.json 칸 모양 확인)")
+        if r['qmark']: bad.append(f"통합 라인 숫자가 '?'로 보임 {r['qmark']}곳")
         # 오후판 (있을 때만)
         pm = await pg.query_selector('button:has-text("오후판")')
-        if pm and await pm.is_visible():
+        if pm and await pm.is_visible() and await pm.is_enabled():  # 오후판이 아직 없으면 버튼이 꺼져 있음
             await pm.click(); await pg.wait_for_timeout(800)
             ph = await pg.evaluate("()=>{const v=document.querySelector('#pmV');return v?v.getBoundingClientRect().height:0}")
             await pg.screenshot(path='/tmp/jigumap_check_pm.png')
